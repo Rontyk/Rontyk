@@ -16,12 +16,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Рисуем змейку по графику коммитов
-        uses: Platane/snk@v3
+        uses: Platane/snk/svg-only@v3   # без Docker, образ с Docker Hub иногда не скачивается
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=#ff5a1f
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff5a1f
 
       - name: Кладем svg в ветку output
         uses: crazy-max/ghaction-github-pages@v4
